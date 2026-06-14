@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-backend:
+    name: Python backend checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        working-directory: ai_iot
+        run: python -m pip install -r requirements.txt
+
+      - name: Compile backend files
+        working-directory: ai_iot
+        run: python -m py_compile server.py agent.py predictor.py
+
+      - name: Validate Wokwi diagram
+        run: python -m json.tool ai_iot/wokwi/diagram.json > /dev/null
+
+  flutter-visualizer:
+    name: Flutter visualizer checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Flutter dependencies
+        working-directory: smart_home_flutter
+        run: flutter pub get
+
+      - name: Analyze Flutter app
+        working-directory: smart_home_flutter
+        run: flutter analyze
+
+      - name: Run Flutter tests
+        working-directory: smart_home_flutter
+        run: flutter test

@@ -46,6 +46,7 @@ class _SmartHomeDashboardState extends State<SmartHomeDashboard> {
   final _scaffoldKey = GlobalKey<ScaffoldState>();
   final _commandController = TextEditingController();
   Timer? _timer;
+  Timer? _drawerTimer;
 
   String _light = 'OFF';
   int _fanSpeed = 0;
@@ -62,7 +63,7 @@ class _SmartHomeDashboardState extends State<SmartHomeDashboard> {
     _loadState();
     _timer = Timer.periodic(const Duration(seconds: 3), (_) => _loadState());
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Future.delayed(const Duration(milliseconds: 700), () {
+      _drawerTimer = Timer(const Duration(milliseconds: 700), () {
         if (mounted) {
           _scaffoldKey.currentState?.openDrawer();
         }
@@ -73,6 +74,7 @@ class _SmartHomeDashboardState extends State<SmartHomeDashboard> {
   @override
   void dispose() {
     _timer?.cancel();
+    _drawerTimer?.cancel();
     _commandController.dispose();
     super.dispose();
   }
