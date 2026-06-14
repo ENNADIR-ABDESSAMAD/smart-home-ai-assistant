@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Assistant IA Maison Intelligente</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Projet final IoT + IA</p>
+          <h1>Assistant IA pour maison intelligente</h1>
+          <p class="subtitle">
+            Controlez la lumiere et la ventilation par langage naturel, suivez la temperature
+            en temps reel et visualisez la prediction des prochaines 24h.
+          </p>
+        </div>
+        <div class="assistant-card">
+          <label for="command">Commande vocale/texte</label>
+          <div class="command-row">
+            <input id="command" type="text" placeholder="Ex: Allume la lumiere et augmente la ventilation">
+            <button id="send-command">Envoyer</button>
+          </div>
+          <p id="assistant-reply" class="reply">Assistant pret.</p>
+        </div>
+      </section>
+
+      <section class="cards">
+        <article class="card">
+          <span>Lumiere</span>
+          <strong id="light-state">--</strong>
+          <div class="button-row">
+            <button data-light="ON">Allumer</button>
+            <button data-light="OFF" class="secondary">Eteindre</button>
+          </div>
+        </article>
+        <article class="card">
+          <span>Ventilation</span>
+          <strong><span id="fan-state">--</span>%</strong>
+          <input id="fan-slider" type="range" min="0" max="100" step="5" value="0">
+          <small id="fan-mode">Controle manuel du dashboard.</small>
+        </article>
+        <article class="card">
+          <span>Temperature actuelle</span>
+          <strong><span id="temperature-state">--</span> °C</strong>
+          <small>Recu depuis l'ESP32 ou les donnees de demonstration.</small>
+        </article>
+      </section>
+
+      <section class="panel wokwi-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Simulation Wokwi</h2>
+            <p class="panel-copy">Projet Wokwi adapte: DHT22, relais ventilateur et LED de simulation.</p>
+          </div>
+          <a class="wokwi-link" href="https://wokwi.com/projects/445530383550426113" target="_blank" rel="noreferrer">
+            Ouvrir Wokwi
+          </a>
+        </div>
+        <iframe
+          class="wokwi-frame"
+          title="Simulation Wokwi ESP32"
+          src="https://wokwi.com/projects/445530383550426113?embed=1"
+          loading="lazy"
+          allow="clipboard-write; fullscreen"
+        ></iframe>
+      </section>
+
+      <section class="charts">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Historique temperature</h2>
+            <span id="history-count">0 mesure</span>
+          </div>
+          <canvas id="history-chart" width="900" height="320"></canvas>
+        </article>
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Prediction IA 24h</h2>
+            <span>Regression lineaire</span>
+          </div>
+          <canvas id="prediction-chart" width="900" height="320"></canvas>
+        </article>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
